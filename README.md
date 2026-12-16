@@ -4,86 +4,84 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Powered by Claude](https://img.shields.io/badge/Powered%20by-Claude%203.5-blueviolet.svg)](https://www.anthropic.com)
 [![Docs](https://img.shields.io/badge/docs-available-brightgreen.svg)](docs/index.md)
 
 ---
 
-## 🎯 O Problema
+## The Problem
 
-Times de desenvolvimento fazem trabalho invisível (refactoring, arquitetura, dívida técnica) que stakeholders não conseguem entender ou valorizar.
+Engineering teams perform critical invisible work (refactoring, architecture improvements, technical debt reduction) that non-technical stakeholders often struggle to understand or value.
 
-**DevBridge traduz atividade técnica em valor de negócio** usando AI generativa com guardrails estritos. Agora com suporte nativo a métricas **DORA** e **SPACE**.
+**DevBridge translates technical activity into business value** using generative AI with strict guardrails, with native support for **DORA** and **SPACE** engineering metrics.
 
-## ⚡ Quick Start
+## Quick Start
 
 ```bash
-# Clone o repositório
-git clone https://github.com/seu-usuario/devbridge.git
+# Clone the repository
+git clone https://github.com/pedsanches/devbridge.git
 cd devbridge
 
-# Copie as variáveis de ambiente
+# Copy environment variables
 cp .env.example .env
 
-# Inicie a infraestrutura (inclui AI stack)
- docker-compose --profile ai up -d
+# Start infrastructure (including the AI stack)
+docker-compose --profile ai up -d
 
-
-# Configure o repositório a monitorar
+# Register a repository to monitor
 curl -X POST http://localhost:8001/api/v1/repos \
   -H "Content-Type: application/json" \
-  -d '{"url": "https://github.com/seu-usuario/seu-repo"}'
+  -d '{"url": "https://github.com/pedsanches/devbridge"}'
 ```
 
-📚 **[Documentação Completa →](docs/index.md)**
+**[Full Documentation →](docs/index.md)**
 
-## 🏗️ Arquitetura
+## Architecture
 
-```
+```text
 GitHub Webhook → FastAPI → Redis Queue → Celery Worker
                                               ↓
                                     Tree-sitter (AST)
                                               ↓
-                                    Presidio (Privacidade)
+                                    Presidio (Privacy)
                                               ↓
-                                    LangGraph Agent → Claude 3.5
+                                    LangGraph Agent → LLM
                                               ↓
                               PostgreSQL + Qdrant → Chat/Slack
 ```
 
-## 📊 Princípios
+## Design Principles
 
-| Princípio | Implementação |
-|-----------|---------------|
-| **Zero Alucinação Financeira** | IA nunca inventa valores sem `.devbridge.yaml` |
-| **Privacidade por Design** | Presidio sanitiza PII antes da LLM |
-| **Saída Estruturada** | Pydantic valida todas as respostas |
-| **Push over Pull** | Notificações proativas via Slack |
+| Principle | Implementation |
+|---|---|
+| **Zero Financial Hallucination** | The model never invents cost or revenue figures without an explicit `.devbridge.yaml` configuration |
+| **Privacy by Design** | Microsoft Presidio sanitizes PII before any payload reaches the LLM |
+| **Structured Output** | Pydantic validates every model response |
+| **Push over Pull** | Proactive stakeholder updates delivered via Slack |
 
-## 📖 Documentação
+## Documentation
 
-| Seção | Descrição |
-|-------|-----------|
-| [Quick Start](docs/getting-started/quick-start.md) | Setup em 5 minutos |
-| [Arquitetura](docs/architecture/overview.md) | Visão técnica do sistema |
-| [Regras de Negócio](docs/business/rules-catalog.md) | Catálogo de regras |
-| [Contribuição](docs/development/contributing.md) | Como contribuir |
-| [ADRs](docs/architecture/decisions/) | Decisões arquiteturais |
-| [Contexto do Sistema](docs/system-context.md) | **Mapa mental para IA** |
-| [Guia do Agente](docs/agent-guide.md) | Instruções para Agentes |
+| Section | Description |
+|---|---|
+| [Quick Start](docs/getting-started/quick-start.md) | 5-minute setup guide |
+| [Architecture](docs/architecture/overview.md) | Technical system overview |
+| [Business Rules](docs/business/rules-catalog.md) | Rules catalog |
+| [Contributing](docs/development/contributing.md) | Contribution guide |
+| [ADRs](docs/architecture/decisions/) | Architecture Decision Records |
+| [System Context](docs/system-context.md) | System context map |
+| [Agent Guide](docs/agent-guide.md) | Agent instructions |
 
-## 🛠️ Stack
+## Stack
 
-- **Backend**: Python 3.11+, FastAPI, Celery
-- **AI**: LangGraph, Claude 3.5 Sonnet, Instructor
-- **Dados**: PostgreSQL, Qdrant, Redis
-- **Privacidade**: Microsoft Presidio
-- **Frontend**: Next.js 15, Vercel AI SDK
+- **Backend:** Python 3.11+, FastAPI, Celery
+- **AI:** LangGraph, Instructor, LLM APIs
+- **Data:** PostgreSQL, Qdrant, Redis
+- **Privacy:** Microsoft Presidio
+- **Frontend:** Next.js 15, Vercel AI SDK
 
-## 🤝 Contribuindo
+## Contributing
 
-Veja [CONTRIBUTING.md](CONTRIBUTING.md) para começar.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
-## 📄 Licença
+## License
 
-MIT - veja [LICENSE](LICENSE) para detalhes.
+MIT — see [LICENSE](LICENSE) for details.
